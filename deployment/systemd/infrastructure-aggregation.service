@@ -1,0 +1,25 @@
+[Unit]
+Description=Infrastructure Intelligence Historical Aggregation
+After=network.target
+
+[Service]
+EnvironmentFile=-@PROJECT_ROOT@/config/local.env
+Type=oneshot
+User=@SERVICE_USER@
+WorkingDirectory=@PROJECT_ROOT@
+
+ExecStart=@PYTHON@ -m scripts.archive_catchup --apply --max-hours 6 --max-days 2
+
+TimeoutStartSec=900s
+UMask=0077
+Nice=10
+
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=@PROJECT_ROOT@/data/archive
+
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,22 @@
+[Unit]
+Description=Infrastructure Intelligence Telemetry Collection
+After=network.target
+
+[Service]
+EnvironmentFile=-@PROJECT_ROOT@/config/local.env
+Type=oneshot
+User=@SERVICE_USER@
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart=@PYTHON@ -m scripts.collect_telemetry --record
+
+TimeoutStartSec=90s
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=@PROJECT_ROOT@/data
+
+StandardOutput=journal
+StandardError=journal

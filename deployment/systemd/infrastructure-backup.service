@@ -1,0 +1,19 @@
+[Unit]
+Description=Infrastructure Intelligence Daily Database Backup
+
+[Service]
+EnvironmentFile=-@PROJECT_ROOT@/config/local.env
+Type=oneshot
+User=@SERVICE_USER@
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart=@PYTHON@ -m scripts.daily_backup
+TimeoutStartSec=900s
+UMask=0077
+Nice=10
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=@BACKUP_ROOT@/rolling
+StandardOutput=journal
+StandardError=journal

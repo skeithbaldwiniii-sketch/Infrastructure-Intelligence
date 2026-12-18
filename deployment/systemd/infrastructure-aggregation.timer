@@ -1,0 +1,11 @@
+[Unit]
+Description=Infrastructure Intelligence Hourly Aggregation Timer
+
+[Timer]
+OnCalendar=*-*-* *:06:30 UTC
+AccuracySec=1s
+Persistent=true
+Unit=infrastructure-aggregation.service
+
+[Install]
+WantedBy=timers.target

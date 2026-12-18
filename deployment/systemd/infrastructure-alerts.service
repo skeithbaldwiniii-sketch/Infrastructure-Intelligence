@@ -1,0 +1,21 @@
+[Unit]
+Description=Infrastructure Intelligence Shadow Alert Monitoring
+
+[Service]
+EnvironmentFile=-@PROJECT_ROOT@/config/local.env
+Type=oneshot
+User=@SERVICE_USER@
+WorkingDirectory=@PROJECT_ROOT@
+ExecStart=@PYTHON@ -m analytics.alert_ingestion --store @PROJECT_ROOT@/data/alerts/alerts.sqlite3 --apply --max-hours 6 --audit-hours 24
+
+TimeoutStartSec=300
+UMask=0077
+Nice=10
+
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ReadWritePaths=@PROJECT_ROOT@/data/alerts

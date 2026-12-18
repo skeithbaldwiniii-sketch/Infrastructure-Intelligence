@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly Infrastructure Shadow Alert Evaluation
+
+[Timer]
+OnCalendar=*-*-* *:08:30 UTC
+AccuracySec=1s
+Persistent=true
+Unit=infrastructure-alerts.service
+
+[Install]
+WantedBy=timers.target

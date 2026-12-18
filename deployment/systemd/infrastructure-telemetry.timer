@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect Infrastructure Intelligence Telemetry Every Minute
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=1s
+Persistent=false
+Unit=infrastructure-telemetry.service
+
+[Install]
+WantedBy=timers.target

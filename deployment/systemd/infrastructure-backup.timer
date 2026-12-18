@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Infrastructure Intelligence Database Backup
+
+[Timer]
+OnCalendar=*-*-* 03:15:20
+AccuracySec=1s
+Persistent=true
+Unit=infrastructure-backup.service
+
+[Install]
+WantedBy=timers.target
